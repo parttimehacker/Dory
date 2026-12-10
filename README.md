@@ -9,7 +9,7 @@ Core2's capacitive touch "buttons" and larger 320×240 landscape display.
 
 - [x] M1 — UI skeleton: touch-driven menu + status/footer bars
 - [x] M2 — WiFi AP scan list (SSID, channel, encryption, RSSI bars)
-- [ ] M3 — AP detail view (BSSID, vendor OUI, RSSI history)
+- [x] M3 — AP detail view (BSSID, vendor OUI, band, live RSSI meter)
 - [ ] M4 — Channel-usage bar chart (uses the wide screen)
 - [ ] M5 — BLE scan list (NimBLE)
 - [ ] M6 — BLE device detail / analysis
