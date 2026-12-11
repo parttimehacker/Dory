@@ -10,22 +10,32 @@ Core2's capacitive touch "buttons" and larger 320×240 landscape display.
 - [x] M1 — UI skeleton: touch-driven menu + status/footer bars
 - [x] M2 — WiFi AP scan list (SSID, channel, encryption, RSSI bars)
 - [x] M3 — AP detail view (BSSID, vendor OUI, band, live RSSI meter)
-- [ ] M4 — Channel-usage bar chart (uses the wide screen)
-- [ ] M5 — BLE scan list (NimBLE)
+- [x] M4 — Channel-usage bar chart (2.4GHz, 1/6/11 highlighted)
+- [x] M5 — BLE scan list (NimBLE, strongest-first, ~ = random addr)
 - [ ] M6 — BLE device detail / analysis
 
 ## Hardware
 
 - M5Stack Core2 (ESP32-D0WDQ6-V3, 16MB flash, 8MB PSRAM)
 
-## Build (Arduino IDE 2.x)
+## Build (PlatformIO)
 
-1. **Boards manager URL** — Preferences → Additional Boards Manager URLs:
-   `https://static-cdn.m5stack.com/resource/arduino/package_m5stack_index.json`
-2. **Install board package** — Boards Manager → search "M5Stack" → install.
-3. **Select board** — Tools → Board → M5Stack → **M5Core2**.
-4. **Install library** — Library Manager → install **M5Unified** (it pulls in M5GFX).
-5. Open `Dory/Dory.ino`, select the port, and Upload.
+WiFi + BLE together overflow IRAM in the Arduino IDE, which has no fix for it,
+so this project builds with **PlatformIO** (it disables WiFi's IRAM optimization).
+
+Layout:
+```
+Dory/                 (project root + git repo)
+├── platformio.ini
+├── partitions.csv
+└── src/
+    └── Dory.ino
+```
+
+1. Install the **PlatformIO IDE** extension in VS Code.
+2. File → Open Folder → the project root.
+3. Build/Upload from the PlatformIO toolbar. The first build recompiles the
+   framework (slow, one time) because of the `custom_sdkconfig` override.
 
 ## Controls (touch zones below the screen)
 
