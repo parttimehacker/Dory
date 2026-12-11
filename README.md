@@ -1,52 +1,69 @@
 # Dory
 
-A WiFi / BLE analysis tool for the **M5Stack Core2**, developed in the Arduino IDE.
+A WiFi / BLE analysis tool for the **M5Stack Core2**, with a touch UI.
 
-Inspired by [m5stick-nemo](https://github.com/n0xa/m5stick-nemo), but rewritten for the
-Core2's capacitive touch "buttons" and larger 320×240 landscape display.
+Dory scans the 2.4 GHz WiFi and Bluetooth Low Energy around you and shows it on
+the Core2's screen — access points, signal strength, channel congestion, and
+nearby BLE devices with vendor and advertising detail. Inspired by
+[m5stick-nemo](https://github.com/n0xa/m5stick-nemo), rewritten for the Core2's
+touchscreen and larger display.
 
-## Status
+## Features
 
-- [x] M1 — UI skeleton: touch-driven menu + status/footer bars
-- [x] M2 — WiFi AP scan list (SSID, channel, encryption, RSSI bars)
-- [x] M3 — AP detail view (BSSID, vendor OUI, band, live RSSI meter)
-- [x] M4 — Channel-usage bar chart (2.4GHz, 1/6/11 highlighted)
-- [x] M5 — BLE scan list (NimBLE, strongest-first, ~ = random addr)
-- [ ] M6 — BLE device detail / analysis
+- **WiFi scan** — list of APs with signal bars, SSID, and security (open/WEP
+  flagged red)
+- **AP detail** — scrollable view: BSSID, live RSSI with bars, channel,
+  security, and a channel-congestion graph
+- **Channel chart** — APs per 2.4 GHz channel, with 1/6/11 highlighted
+- **BLE scan** — nearby devices, strongest first, with random-address marker
+- **BLE detail** — address, public/random type, vendor (from company ID),
+  services, appearance, and TX power
+- **About + in-app help** — version info and a reference for every field
 
 ## Hardware
 
-- M5Stack Core2 (ESP32-D0WDQ6-V3, 16MB flash, 8MB PSRAM)
+- **M5Stack Core2** (ESP32, 16 MB flash, 2.4 GHz WiFi + BLE)
 
-## Build (PlatformIO)
+> The Core2's ESP32 is a **2.4 GHz-only** radio — Dory cannot see 5 GHz
+> networks.
 
-WiFi + BLE together overflow IRAM in the Arduino IDE, which has no fix for it,
-so this project builds with **PlatformIO** (it disables WiFi's IRAM optimization).
+## Build
 
-Layout:
+Built with **PlatformIO** (pioarduino platform) — not the Arduino IDE (WiFi +
+BLE overflow IRAM there). Open the repo folder in VS Code with the pioarduino
+extension and build/upload:
+
 ```
-Dory/                 (project root + git repo)
-├── platformio.ini
-├── partitions.csv
-└── src/
-    └── Dory.ino
+pio run -t upload
 ```
 
-1. Install the **PlatformIO IDE** extension in VS Code.
-2. File → Open Folder → the project root.
-3. Build/Upload from the PlatformIO toolbar. The first build recompiles the
-   framework (slow, one time) because of the `custom_sdkconfig` override.
+Full setup, libraries, and troubleshooting: **[docs/BUILD.md](docs/BUILD.md)**.
 
-## Controls (touch zones below the screen)
+## Usage
 
-| Zone | In menu | In WiFi list |
-|------|---------|--------------|
-| Left (A)   | Up     | Up |
-| Middle (B) | Select | short = rescan, **hold = back** |
-| Right (C)  | Down   | Down |
+Tap the screen to navigate; each screen has on-screen buttons along the bottom.
+Full walkthrough: **[docs/USER_GUIDE.md](docs/USER_GUIDE.md)**.
+
+## Project layout
+
+```
+Dory/
+├── platformio.ini     # build config
+├── partitions.csv     # 16 MB partition table (dual-OTA)
+├── src/Dory.ino       # firmware
+└── docs/              # user guide, build guide, development notes
+```
+
+## Development
+
+Architecture, extension points, and the Arduino `.ino` prototype gotcha:
+**[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)**.
 
 ## License
 
-m5stick-nemo is GPL-licensed. If any Nemo code is copied into Dory, this project
-must carry a GPL-compatible license. Check Nemo's `LICENSE` before porting code,
-and add a matching `LICENSE` file here before the repo goes public.
+Dory is original code inspired by m5stick-nemo (GPL). No Nemo code is included.
+Add a GPL-compatible `LICENSE` before distributing if that changes.
+
+## Version
+
+v1.0
